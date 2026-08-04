@@ -59,6 +59,32 @@ closed. Happy to walk through any of them.
 
 ---
 
+## Proof
+
+Four of those problems, written up in full — approach rather than internals.
+
+| Case study | The delivery lesson |
+|---|---|
+| [The binding spec hierarchy](https://github.com/chohan-sarmad-ali/delivery-case-studies/blob/main/01-binding-spec-hierarchy.md) | Conflicts resolve by declared precedence, not by meeting — and the invariants became lint rules |
+| [Encoding the integrity claim as a merge gate](https://github.com/chohan-sarmad-ali/delivery-case-studies/blob/main/02-linting-the-claim.md) | Where the exemptions matter more than the rules, because the failure mode that kills a gate is being ignored |
+| [Deciding what not to build](https://github.com/chohan-sarmad-ali/delivery-case-studies/blob/main/03-deciding-what-not-to-build.md) | Written refusals, each with its reason attached, so it can be challenged on merit |
+| [Fixed scope, and a handover with a hole in it](https://github.com/chohan-sarmad-ali/delivery-case-studies/blob/main/04-fixed-scope-clean-handover.md) | What the runbook got right, and the document that was never written |
+
+The fourth one documents a gap in my own work. A set of case studies where everything went
+well is a brochure.
+
+---
+
+## Fork these
+
+| Repository | What it is |
+|---|---|
+| [delivery-gates](https://github.com/chohan-sarmad-ali/delivery-gates) | Two delivery controls as GitHub Actions. Fails a pull request that changes watched code without recording a decision; fails a release while blockers are unchecked. 31 tests, no dependencies — and it governs itself |
+| [delivery-spec-kit](https://github.com/chohan-sarmad-ali/delivery-spec-kit) | Six templates — binding spec with precedence, ADR with a slot for deliberate non-decisions, runbook with an explicit "what not to alert on", ship checklist, milestone-exit gate, handover |
+| [delivery-playbook](https://github.com/chohan-sarmad-ali/delivery-playbook) | Which control to add at which stage, what each costs, and — the part nobody writes down — what to skip |
+
+---
+
 ## Notes
 
 These systems are built with AI pair-programming; the commit history says so plainly. The
