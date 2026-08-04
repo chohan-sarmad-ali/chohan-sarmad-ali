@@ -55,7 +55,7 @@ closed. Happy to walk through any of them.
 | **Trading research engine** | Calibrated probabilistic projection engine | Six CI workflows, including a nightly re-calibration job and an automated honesty auditor that lints user-facing copy for hype |
 | **Application copilot** | Local-first, human-in-the-loop desktop tool | Ten numbered specs with a precedence hierarchy, CI-enforced architecture boundaries, two mandatory human approval gates — structurally incapable of acting unsupervised |
 | **Statistical verdict engine** | Turns a trade history into a confidence-scored verdict | Monorepo with a written doctrine and a founding ADR; design ran storyboard → comps → build |
-| **Client platform** | Delivered to production | Fixed scope, clean handover, live |
+| **Client platform** | Delivered to production | Fixed scope, five weeks, live on a documented deploy path — CI gates the merge, no deploy secrets in the repository |
 
 ---
 
