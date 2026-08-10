@@ -47,7 +47,7 @@ from exactly one. A violation fails the build. Nobody has to remember.
 
 | Repository | What it is |
 |---|---|
-| [delivery-gates](https://github.com/chohan-sarmad-ali/delivery-gates) | Two delivery controls as GitHub Actions — fails a pull request that changes watched code without recording a decision, and fails a release while blockers are unchecked. 31 tests, no dependencies, and it governs itself |
+| [delivery-gates](https://github.com/chohan-sarmad-ali/delivery-gates) | Three deterministic gates as GitHub Actions — ADR enforcement, release blockers, link checking — plus an LLM PR reviewer that deliberately cannot block. 48 tests, no dependencies, and it governs itself with its own gates |
 | [delivery-spec-kit](https://github.com/chohan-sarmad-ali/delivery-spec-kit) | Six templates: binding spec with precedence, ADR with a slot for deliberate non-decisions, runbook with an explicit "what not to alert on", ship checklist, milestone-exit gate, handover |
 | [delivery-playbook](https://github.com/chohan-sarmad-ali/delivery-playbook) | Which control to add at which stage, what each costs, and — the part nobody writes down — what to skip |
 
