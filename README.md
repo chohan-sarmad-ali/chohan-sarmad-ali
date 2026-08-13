@@ -47,9 +47,34 @@ from exactly one. A violation fails the build. Nobody has to remember.
 
 | Repository | What it is |
 |---|---|
-| [delivery-gates](https://github.com/chohan-sarmad-ali/delivery-gates) | Three deterministic gates as GitHub Actions — ADR enforcement, release blockers, link checking — plus an LLM PR reviewer that deliberately cannot block. 48 tests, no dependencies, and it governs itself with its own gates |
+| [delivery-gates](https://github.com/chohan-sarmad-ali/delivery-gates) | Four deterministic gates as GitHub Actions: ADR enforcement, release blockers, link checking, ADR number collisions. Plus an LLM PR reviewer that deliberately cannot block. 72 tests, no dependencies, and it governs itself with its own gates. The ADR guard is on the [GitHub Marketplace](https://github.com/marketplace/actions/adr-guard) and listed in the canonical [architecture-decision-record](https://github.com/joelparkerhenderson/architecture-decision-record) collection |
 | [delivery-spec-kit](https://github.com/chohan-sarmad-ali/delivery-spec-kit) | Six templates: binding spec with precedence, ADR with a slot for deliberate non-decisions, runbook with an explicit "what not to alert on", ship checklist, milestone-exit gate, handover |
 | [delivery-playbook](https://github.com/chohan-sarmad-ali/delivery-playbook) | Which control to add at which stage, what each costs, and — the part nobody writes down — what to skip |
+
+---
+
+## The AI layer underneath
+
+The systems below are built, not commissioned. What follows is the engineering, stated at the
+level I can defend in a technical conversation.
+
+**Direct integration across four providers.** OpenAI, Anthropic, Gemini and xAI, with provider
+fallback, prompt and version management, and explicit cost and latency trade-offs rather than
+one default model everywhere.
+
+**Agent orchestration with routing, state, and human-approval gates.** On the largest system the
+approval gates are structural: it is incapable of submitting anything unsupervised. Two gates,
+both mandatory, neither bypassable by the agent.
+
+**Evaluation design.** Pre-registered experiments and null tests on the forecasting engine. The
+copilot is provenance-bound: generated claims trace to a source or they do not ship. 167/167
+backend tests on that one.
+
+**Around 50 production n8n workflows.** 10+ hours a week saved, lead-response speed improved by
+at least 50%.
+
+**One system queues its completions to a Claude Code worker** rather than calling a paid provider
+endpoint. That was a delivery-economics decision before it was an engineering one.
 
 ---
 
@@ -77,7 +102,18 @@ between it and production.
 
 ---
 
+## Elsewhere
+
+**[sarmadchohan.netlify.app](https://sarmadchohan.netlify.app)** is the longer version: four
+one-page case studies, short unedited videos, working hours, and a contracting FAQ.
+
+Listed contributor to [seddonym/import-linter](https://github.com/seddonym/import-linter/blob/master/docs/authors.md),
+the tool enforcing the architecture boundaries described above.
+
+---
+
 ## Contact
 
-- LinkedIn — [sarmad-ali-chohan](https://www.linkedin.com/in/sarmad-ali-chohan)
-- Email — chohansarmadali@gmail.com
+- Site: [sarmadchohan.netlify.app](https://sarmadchohan.netlify.app)
+- LinkedIn: [sarmad-ali-chohan](https://www.linkedin.com/in/sarmad-ali-chohan)
+- Email: chohansarmadali@gmail.com
